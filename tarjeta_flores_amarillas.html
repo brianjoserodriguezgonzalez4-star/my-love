@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Amor</title>
+    <style>
+        body {
+            background-color: #ffffff; /* Fondo blanco */
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+            font-family: Arial, sans-serif;
+            color: #4b3d2b;
+        }
+
+        .flowers-container {
+            position: absolute;
+            bottom: 10%;
+            width: 80%;
+            max-width: 500px;
+            animation: sway 5s ease-in-out infinite alternate;
+            z-index: 10;
+        }
+
+        .flowers-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px; /* Bordes redondeados */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes sway {
+            from {
+                transform: rotate(-3deg);
+            }
+            to {
+                transform: rotate(3deg);
+            }
+        }
+
+        .heart {
+            position: absolute;
+            background-color: #ff5252;
+            animation: zoomAndFade 2s forwards;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @keyframes zoomAndFade {
+            from {
+                opacity: 1;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 0;
+                transform: scale(2);
+            }
+        }
+
+        .text-container {
+            position: absolute;
+            top: 10%;
+            text-align: center;
+            z-index: 20;
+        }
+
+        .text-container h1 {
+            font-size: 2.5em;
+            color: #d8b244;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="text-container">
+        <h1>Para my love</h1>
+    </div>
+
+    <div class="flowers-container">
+        <img src="Imagen de WhatsApp 2025-09-20 a las 17.10.05_855cd707.jpg" alt="Ramo de flores amarillas">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            setInterval(createHeart, 300);
+
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                const size = Math.random() * 20 + 10;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = `${Math.random() * 100}%`;
+                
+                // Forma de corazón
+                heart.style.transform = 'rotate(-45deg)';
+                heart.style.borderRadius = '50% 50% 0 0';
+                
+                const before = document.createElement('div');
+                const after = document.createElement('div');
+                
+                before.style.width = `${size}px`;
+                before.style.height = `${size}px`;
+                before.style.borderRadius = '50%';
+                before.style.position = 'absolute';
+                before.style.backgroundColor = '#ff5252';
+                before.style.top = `-${size / 2}px`;
+                before.style.left = '0';
+                
+                after.style.width = `${size}px`;
+                after.style.height = `${size}px`;
+                after.style.borderRadius = '50%';
+                after.style.position = 'absolute';
+                after.style.backgroundColor = '#ff5252';
+                after.style.left = `${size / 2}px`;
+                after.style.top = '0';
+                
+                heart.appendChild(before);
+                heart.appendChild(after);
+                
+                document.body.appendChild(heart);
+                setTimeout(() => {
+                    heart.remove();
+                }, 2000); // Elimina el corazón después de 2 segundos
+            }
+        });
+    </script>
+</body>
+</html>
